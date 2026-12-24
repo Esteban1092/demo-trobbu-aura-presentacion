@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aura para TROBBU · Presentación</title>
+<meta name="description" content="Presentación web de Aura, la inteligencia para TROBBU Boutique Collection y Owners Club.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17231d;--jungle:#123528;--deep:#071a12;--ivory:#f6f0e4;--gold:#c69a4b;--gold2:#e7c987;--terra:#b96a44;--muted:#68766d;--line:rgba(23,35,29,.12)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}body{margin:0;font-family:Manrope,system-ui,sans-serif;color:var(--ink);overflow:hidden;background:linear-gradient(180deg,#f8f2e6,#eadfc6)}
+::selection{background:rgba(198,154,75,.4)}button{font:inherit;cursor:pointer;border:0}button:active{transform:scale(.97)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;font-weight:500}
+.deck{position:relative;height:100dvh}
+.slide{position:absolute;inset:0;padding:clamp(22px,4.5vw,58px) clamp(20px,5vw,72px) 104px;display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none;transform:translateX(56px) scale(.985);transition:opacity .65s cubic-bezier(.2,.8,.2,1),transform .65s cubic-bezier(.2,.8,.2,1);overflow:auto}
+.slide.on{opacity:1;pointer-events:auto;transform:none}
+.slide.prev{transform:translateX(-56px) scale(.985)}
+.slide .rise{opacity:0;transform:translateY(26px)}
+.slide.on .rise{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.slide.on .rise:nth-child(2){animation-delay:.08s}.slide.on .d1{animation-delay:.12s}.slide.on .d2{animation-delay:.22s}.slide.on .d3{animation-delay:.32s}.slide.on .d4{animation-delay:.42s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.eyebrow{letter-spacing:.34em;text-transform:uppercase;font-size:11px;font-weight:800;color:var(--gold)}
+h1{font-size:clamp(46px,8vw,96px);line-height:.98;margin:16px 0}h2{font-size:clamp(36px,5.6vw,64px);line-height:1.04;margin:14px 0 16px}
+h1 em,h2 em{color:#8a6425;font-style:italic}.lead{font-size:clamp(16px,2vw,20px);line-height:1.7;color:var(--muted);max-width:760px}
+.dark{color:#f8f1de;background:radial-gradient(760px 460px at 82% 8%,rgba(231,201,135,.5),transparent 60%),radial-gradient(560px 560px at 8% 92%,rgba(185,106,68,.45),transparent 62%),linear-gradient(145deg,#1d4a36,#071a12 70%)}
+.dark .lead{color:rgba(248,241,222,.86)}.dark h1 em,.dark h2 em{color:var(--gold2)}
+.glass{background:linear-gradient(160deg,rgba(255,252,245,.76),rgba(255,252,245,.5));backdrop-filter:blur(18px) saturate(135%);-webkit-backdrop-filter:blur(18px) saturate(135%);border:1px solid rgba(255,255,255,.68);box-shadow:0 24px 60px rgba(11,36,26,.16),inset 0 1px 0 rgba(255,255,255,.85);border-radius:26px}
+.dark .glass{background:rgba(255,252,245,.1);border-color:rgba(255,255,255,.22);color:#f8f1de}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.card{padding:26px}.card h3{font-size:27px;margin:10px 0}.card p{color:var(--muted);line-height:1.7;margin:0}.dark .card p{color:rgba(248,241,222,.78)}
+.num{font-family:Fraunces,serif;letter-spacing:.2em;color:var(--gold);font-size:14px}
+.big{font-family:Fraunces,serif;font-size:clamp(42px,6vw,72px);color:#8a6425;line-height:1}.dark .big{color:var(--gold2)}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.pill{padding:12px 19px;border-radius:999px;background:rgba(255,252,245,.68);border:1px solid var(--line);font-weight:800;font-size:14px}
+.dark .pill{background:rgba(255,252,245,.12);border-color:rgba(255,255,255,.25)}
+.btn{display:inline-block;padding:16px 27px;border-radius:999px;font-weight:800;text-decoration:none;transition:.25s}
+.btn-gold{background:linear-gradient(160deg,#efd29a,var(--gold));color:#2c1f08;box-shadow:0 16px 34px rgba(198,154,75,.42)}
+.btn-ghost{background:rgba(255,252,245,.14);color:#f8f1de;border:1px solid rgba(255,255,255,.35)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.orb-wrap{position:relative;width:210px;height:210px;margin:6px 0 8px}
+.orb{position:absolute;inset:30px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff6da,#e7c987 34%,#c69a4b 58%,#7c5a20 88%);box-shadow:0 26px 60px rgba(198,154,75,.55),inset 0 -18px 34px rgba(92,63,14,.45),inset 0 14px 26px rgba(255,255,255,.65);animation:breathe 4.6s ease-in-out infinite}
+.ring{position:absolute;inset:7px;border-radius:50%;border:1px solid rgba(231,201,135,.65);border-top-color:transparent;animation:spin 9s linear infinite}
+.ring2{inset:-8px;border-color:rgba(255,255,255,.3);border-bottom-color:transparent;animation-duration:15s;animation-direction:reverse}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}@keyframes spin{to{transform:rotate(360deg)}}
+.waves{display:flex;gap:5px;align-items:center;height:34px}.waves i{width:5px;height:10px;border-radius:99px;background:var(--gold);animation:wave 1.6s ease-in-out infinite}
+.waves i:nth-child(2){animation-delay:.15s}.waves i:nth-child(3){animation-delay:.3s}.waves i:nth-child(4){animation-delay:.45s}.waves i:nth-child(5){animation-delay:.6s}
+@keyframes wave{0%,100%{height:9px}50%{height:30px}}
+.bars{display:grid;gap:14px;margin-top:8px}.bar-row{display:grid;grid-template-columns:190px 1fr 64px;gap:13px;align-items:center;font-size:14px}
+.track{height:13px;border-radius:99px;background:rgba(23,35,29,.1);overflow:hidden}.fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--terra));transition:width 1.15s cubic-bezier(.2,.8,.2,1) .25s}
+.slide.on .fill{width:var(--w)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:14px 15px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}.up{color:#1d6b45;font-weight:900}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}.split div{padding:24px}.split b{font-family:Fraunces,serif;font-size:42px;display:block;color:#8a6425}.split span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.note{font-size:12.5px;color:var(--muted);line-height:1.65;margin-top:18px}.dark .note{color:rgba(248,241,222,.62)}
+/* chrome */
+.topbar{position:fixed;top:calc(12px + env(safe-area-inset-top));left:16px;right:16px;z-index:30;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.brand{letter-spacing:.3em;font-weight:800;font-size:13px;padding:11px 17px;border-radius:999px}
+.count{font-weight:800;font-size:13px;padding:11px 16px;border-radius:999px}
+.progress{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--terra));z-index:40;transition:width .55s cubic-bezier(.2,.8,.2,1)}
+.controls{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:8px;padding:8px;border-radius:999px;max-width:calc(100vw - 24px)}
+.controls button{width:48px;height:48px;border-radius:50%;background:var(--jungle);color:#f7ecd2;font-size:19px;font-weight:900;flex:0 0 auto}
+.dots{display:flex;gap:7px;padding:0 8px;overflow-x:auto;scrollbar-width:none}.dots::-webkit-scrollbar{display:none}
+.dots button{width:9px;height:9px;padding:0;background:rgba(23,35,29,.28);transition:.3s}.dots button.on{width:30px;border-radius:99px;background:var(--gold)}
+@media(max-width:820px){.grid3,.grid2{grid-template-columns:1fr}.slide{justify-content:flex-start;padding-top:86px}.bar-row{grid-template-columns:118px 1fr 52px}.orb-wrap{width:160px;height:160px}table{font-size:12.5px}th,td{padding:11px 9px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style></head><body>
+<div class="progress" id="progress"></div>
+<header class="topbar"><div class="brand glass">TROBBU · AURA</div><div class="count glass" id="count">1 / 10</div></header>
+<main class="deck" id="deck">
+
+<section class="slide dark on">
+  <div class="orb-wrap rise"><div class="ring ring2"></div><div class="ring"></div><div class="orb"></div></div>
+  <div class="eyebrow rise d1">Presentación para Arturo Barbosa</div>
+  <h1 class="rise d2">Aura para<br><em>TROBBU</em></h1>
+  <p class="lead rise d3">La inteligencia que convierte cada fracción en una experiencia premium: propietario, estancia, servicio en villa, contaduría y estadísticas por hotel, en una sola app.</p>
+  <div class="waves rise d4" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow rise">El punto de partida</div>
+  <h2 class="rise d1">TROBBU vende lujo.<br>Su app debe <em>sentirse lujo.</em></h2>
+  <p class="lead rise d2">Una fracción vitalicia es una decisión de vida. La experiencia digital tiene que estar al nivel de la villa: clara, hermosa, rápida y con una asistente que conoce al propietario y a cada comunidad.</p>
+  <div class="grid3">
+    <div class="card glass rise d2"><div class="num">HOY</div><h3>Información suelta</h3><p>Semana, renta, servicio y cuenta viven separados; el propietario pregunta y espera respuesta.</p></div>
+    <div class="card glass rise d3"><div class="num">CON AURA</div><h3>Una sola experiencia</h3><p>Todo se decide y se firma en la app, con Aura guiando cada paso en lenguaje claro.</p></div>
+    <div class="card glass rise d4"><div class="num">RESULTADO</div><h3>Más valor percibido</h3><p>La fracción se siente viva todo el año, no solo la semana de vacaciones.</p></div>
+  </div>
+</section>
+
+<section class="slide dark">
+  <div class="eyebrow rise">Qué es Aura</div>
+  <h2 class="rise d1">No es un chat.<br>Es la <em>concierge inteligente</em> de TROBBU.</h2>
+  <div class="grid3">
+    <div class="card glass rise d2"><div class="num">01</div><h3>Conoce al propietario</h3><p>Su fracción, su semana fija, su historial y qué decidió cada año.</p></div>
+    <div class="card glass rise d3"><div class="num">02</div><h3>Conoce cada hotel</h3><p>Qué se pide, qué marca se mueve y qué tendencia viene en cada comunidad.</p></div>
+    <div class="card glass rise d4"><div class="num">03</div><h3>Ejecuta, no solo responde</h3><p>Reserva, pide en villa, firma cargos, separa venta y propina y avisa a administración.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow rise">La fracción, explicada por Aura</div>
+  <h2 class="rise d1">Su villa. Su semana.<br><em>De por vida.</em></h2>
+  <p class="lead rise d2">Propiedad fraccional de lujo: una semana fija al año, de por vida, en villas y departamentos operados por TROBBU Boutique Collection. Fracciones desde <b>$790,000 MXN</b>.</p>
+  <div class="pills rise d3">
+    <span class="pill">Tulum</span><span class="pill">Mérida</span><span class="pill">Mahahual</span><span class="pill">San Miguel de Allende</span><span class="pill">Los Cabos</span><span class="pill">Madrid</span><span class="pill">Colorado</span>
+  </div>
+  <div class="grid3">
+    <div class="card glass rise d2"><h3>Usarla</h3><p>Vacacionar en su semana, con la villa lista antes de llegar.</p></div>
+    <div class="card glass rise d3"><h3>Rentarla</h3><p>TROBBU opera la renta de esa semana; Aura muestra el proceso y el resultado, sin prometer rendimientos.</p></div>
+    <div class="card glass rise d4"><h3>Intercambiarla</h3><p>Otro destino de la colección, sin perder su propiedad.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow rise">Experiencia del propietario</div>
+  <h2 class="rise d1">Todo el año,<br><em>en su bolsillo.</em></h2>
+  <div class="grid2">
+    <div class="card glass rise d2"><div class="num">CUENTA DEL PROPIETARIO</div><h3>Mi semana, bajo control</h3><p>Semana asignada, decisión del año, huéspedes, reserva de estancia y privilegios Owners Club en un panel premium.</p></div>
+    <div class="card glass rise d3"><div class="num">CALCULADORA</div><h3>Decidir con números claros</h3><p>Semanas, destino y escenario de uso o renta con ejemplos marcados como ejemplo. Sin promesas de rendimiento.</p></div>
+    <div class="card glass rise d3"><div class="num">AURA ANIMADA</div><h3>Hablar, no buscar menús</h3><p>“¿Me conviene usar o rentar?” Aura responde con el contexto de su fracción y deja la decisión registrada.</p></div>
+    <div class="card glass rise d4"><div class="num">DISEÑO</div><h3>Premium de verdad</h3><p>Glass suave estilo iPhone, animaciones fluidas, sin bloque azul al tocar y navegación deslizable con el dedo.</p></div>
+  </div>
+</section>
+
+<section class="slide dark">
+  <div class="eyebrow rise">En la villa</div>
+  <h2 class="rise d1">Pedir, firmar<br>y <em>seguir disfrutando.</em></h2>
+  <p class="lead rise d2">Desde la tablet de la villa o su teléfono: botellas, chef privado, desayuno flotante, cata o masaje. Firma táctil en pantalla y el cargo va a su cuenta. Si una botella se acabó, Aura la localiza con el proveedor más rápido.</p>
+  <div class="grid3">
+    <div class="card glass rise d2"><div class="num">01</div><h3>Elige</h3><p>Carta visual con precios claros por comunidad.</p></div>
+    <div class="card glass rise d3"><div class="num">02</div><h3>Firma</h3><p>Con el dedo en pantalla. Sin llamadas, sin papel.</p></div>
+    <div class="card glass rise d4"><div class="num">03</div><h3>Se carga</h3><p>Cuenta acumulada de la villa, visible en todo momento.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow rise">Contaduría conectada</div>
+  <h2 class="rise d1">El cierre se separa solo:<br><em>venta y propina.</em></h2>
+  <p class="lead rise d2">Cada cuenta firmada llega a una web de contaduría separada y conectada con Aura. Administración ve ventas netas, propinas y cierres en vivo, por hotel y comunidad.</p>
+  <div class="split">
+    <div class="glass rise d3"><span>Venta · ejemplo $1,000</span><b>$850</b></div>
+    <div class="glass rise d4"><span>Propina · ejemplo $1,000</span><b>$150</b></div>
+  </div>
+  <p class="note rise d4">Ejemplo ilustrativo de separación automática al cerrar la cuenta.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow rise">Estadísticas de consumo</div>
+  <h2 class="rise d1">Cada hotel consume distinto.<br><em>Aura lo sabe.</em></h2>
+  <p class="lead rise d2">Ejemplo: en Tulum lo más pedido es vino tinto Casa Madero 3V. En otro hotel será otra marca, otra hora y otra tendencia. Aura lo mide por hotel, comunidad y sección.</p>
+  <div class="card glass rise d3"><div class="eyebrow">Tulum · lo más pedido · ejemplo</div>
+    <div class="bars">
+      <div class="bar-row"><span>Vino tinto · Casa Madero 3V</span><div class="track"><div class="fill" style="--w:100%"></div></div><b>38%</b></div>
+      <div class="bar-row"><span>Mezcal joven · 400 Conejos</span><div class="track"><div class="fill" style="--w:58%"></div></div><b>22%</b></div>
+      <div class="bar-row"><span>Ceviche de la Riviera</span><div class="track"><div class="fill" style="--w:47%"></div></div><b>18%</b></div>
+      <div class="bar-row"><span>Cena de chef privado</span><div class="track"><div class="fill" style="--w:32%"></div></div><b>12%</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow rise">Comparación entre hoteles</div>
+  <h2 class="rise d1">Comprar mejor.<br><em>Vender lo que sí gusta.</em></h2>
+  <div class="card glass rise d2" style="overflow-x:auto;padding:10px 18px">
+    <table><thead><tr><th>Hotel</th><th>Lo más pedido</th><th>Marca líder</th><th>Tendencia</th></tr></thead>
+    <tbody>
+      <tr><td><b>Tulum</b></td><td>Vino tinto · 38%</td><td>Casa Madero 3V</td><td class="up">+18%</td></tr>
+      <tr><td><b>San Miguel</b></td><td>Vino tinto · 34%</td><td>Monte Xanic Calixa</td><td class="up">+24%</td></tr>
+      <tr><td><b>Mérida</b></td><td>Vino blanco · 29%</td><td>Casa Madero 2V</td><td class="up">+9%</td></tr>
+      <tr><td><b>Mahahual</b></td><td>Espumoso · 31%</td><td>Freixenet Carta Nevada</td><td class="up">+15%</td></tr>
+      <tr><td><b>Los Cabos</b></td><td>Tequila reserva · 33%</td><td>Clase Azul Reposado</td><td class="up">+6%</td></tr>
+    </tbody></table>
+  </div>
+  <p class="note rise d3">Datos de ejemplo del demo. En producción se alimentan de cada pedido firmado: menos faltantes, mejor inventario y recomendaciones de Aura por destino.</p>
+</section>
+
+<section class="slide dark">
+  <div class="eyebrow rise">Siguiente paso</div>
+  <h2 class="rise d1">Pruébela ahora.<br><em>Aura ya está despierta.</em></h2>
+  <p class="lead rise d2">Demo en vivo: fracción, destinos, calculadora, Aura animada, servicio en villa con firma, contaduría y estadísticas por hotel. Piloto en una comunidad y luego a toda la colección.</p>
+  <div class="cta rise d3">
+    <a class="btn btn-gold" href="https://esteban1092.github.io/demo-trobbu-aura-premium/" target="_blank" rel="noopener">Abrir demo Aura · TROBBU</a>
+    <a class="btn btn-ghost" href="https://esteban1092.github.io/demo-trobbu-aura-premium/#estadisticas" target="_blank" rel="noopener">Ver estadísticas</a>
+  </div>
+  <p class="note rise d4">Precios e ingresos marcados como ejemplo en el demo; sin promesa de rendimiento. Condiciones de fracción según contrato TROBBU.</p>
+</section>
+</main>
+
+<nav class="controls glass" aria-label="Diapositivas">
+  <button id="prevBtn" aria-label="Anterior">‹</button>
+  <div class="dots" id="dots"></div>
+  <button id="nextBtn" aria-label="Siguiente">›</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+const dots=document.getElementById('dots');
+slides.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Diapositiva '+(i+1));b.onclick=()=>show(i);dots.appendChild(b)});
+function show(i){
+  cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,j)=>{s.classList.toggle('on',j===cur);s.classList.toggle('prev',j<cur);if(j===cur)s.scrollTop=0});
+  [...dots.children].forEach((d,j)=>d.classList.toggle('on',j===cur));
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('progress').style.width=((cur+1)/slides.length*100)+'%';
+  history.replaceState(null,'','#'+(cur+1));
+}
+document.getElementById('nextBtn').onclick=()=>show(cur+1);
+document.getElementById('prevBtn').onclick=()=>show(cur-1);
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(cur+1)}
+  if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(cur-1)}
+  if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);
+});
+let tx=null,ty=null;
+addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{
+  if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)>64&&Math.abs(dx)>Math.abs(dy)*1.4)show(cur+(dx<0?1:-1));
+  tx=ty=null;
+},{passive:true});
+const start=parseInt(location.hash.slice(1),10);
+show(Number.isFinite(start)?start-1:0);
+</script></body></html>
