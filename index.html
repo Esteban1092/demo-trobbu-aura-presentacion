@@ -51,6 +51,9 @@ h1 em,h2 em{color:#8a6425;font-style:italic}.lead{font-size:clamp(16px,2vw,20px)
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:14px 15px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}.up{color:#1d6b45;font-weight:900}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}.split div{padding:24px}.split b{font-family:Fraunces,serif;font-size:42px;display:block;color:#8a6425}.split span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pay-card{max-width:520px;padding:30px;border-radius:30px;color:#f8f1de;background:linear-gradient(145deg,#1c4633,#071a12 72%);border:1px solid rgba(231,201,135,.55);box-shadow:0 30px 70px rgba(11,36,26,.36);margin-top:28px}
+.pay-card .brandline{letter-spacing:.3em;font-weight:900}.pay-card small{display:block;letter-spacing:.16em;text-transform:uppercase;color:rgba(248,241,222,.68);font-size:10px;margin-top:6px}
+.pay-card .dots{font-family:Fraunces,serif;font-size:34px;margin:34px 0 8px}.pay-card p{color:rgba(248,241,222,.82);line-height:1.65;margin:0}
 .note{font-size:12.5px;color:var(--muted);line-height:1.65;margin-top:18px}.dark .note{color:rgba(248,241,222,.62)}
 /* chrome */
 .topbar{position:fixed;top:calc(12px + env(safe-area-inset-top));left:16px;right:16px;z-index:30;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
@@ -65,7 +68,7 @@ th{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--mute
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style></head><body>
 <div class="progress" id="progress"></div>
-<header class="topbar"><div class="brand glass">TROBBU · INTELLIGENT EXPERIENCE</div><div class="count glass" id="count">1 / 15</div></header>
+<header class="topbar"><div class="brand glass">TROBBU · INTELLIGENT EXPERIENCE</div><div class="count glass" id="count">1 / 16</div></header>
 <main class="deck" id="deck">
 
 <section class="slide dark on">
@@ -171,7 +174,7 @@ th{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--mute
       <tr><td><b>Los Cabos</b></td><td>Tequila reserva · 33%</td><td>Clase Azul Reposado</td><td class="up">+6%</td></tr>
     </tbody></table>
   </div>
-  <p class="note rise d3">Datos de ejemplo del demo. En producción se alimentan de cada pedido firmado: menos faltantes, mejor inventario y recomendaciones de la IA por destino.</p>
+  <p class="note rise d3">Datos de ejemplo. Se alimentan de cada pedido firmado: menos faltantes, mejor inventario y recomendaciones de la IA por destino.</p>
 </section>
 
 
@@ -194,11 +197,28 @@ th{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--mute
     <span class="pill">Clientes</span><span class="pill">Owners Club</span><span class="pill">Administración</span><span class="pill">Operación</span><span class="pill">Housekeeping</span><span class="pill">Conserjería</span><span class="pill">Contaduría</span><span class="pill">Panel central</span>
   </div>
   <div class="grid3">
-    <div class="card glass rise d2"><div class="num">WALLET</div><h3>Pase real en el teléfono</h3><p>Google Wallet para identificarse, abrir su villa con reserva válida, pagar consumos y dejar propina. Apple Wallet en la versión oficial.</p></div>
+    <div class="card glass rise d2"><div class="num">WALLET</div><h3>Su tarjeta en su billetera</h3><p>El socio agrega su tarjeta con fondos en Google Pay o Apple Pay y paga desde ahí. Su pase TROBBU de acceso vive en Google Wallet.</p></div>
     <div class="card glass rise d3"><div class="num">PROVEEDORES</div><h3>La Europea y urgencias</h3><p>Consulta de botellas y pedidos urgentes cuando no hay inventario, con el recargo que TROBBU defina. La integración depende del acuerdo con el proveedor.</p></div>
     <div class="card glass rise d4"><div class="num">PANEL CENTRAL</div><h3>Todo bajo control</h3><p>Ocupación, llegadas, consumos, pedidos, inventario, ingresos, propinas, proveedores y mantenimiento, por villa, socio, destino y periodo.</p></div>
   </div>
   <p class="note rise d4">Los cobros y transferencias reales se hacen con proveedores de pago autorizados, con conciliación y trazabilidad de cada peso: venta, propina e insumos a su cuenta.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow rise">Wallet · Google Pay y Apple Pay</div>
+  <h2 class="rise d1">Su tarjeta TROBBU<br><em>en su billetera.</em></h2>
+  <p class="lead rise d2">El socio agrega su propia tarjeta con fondos en Google Pay o Apple Pay, verifica con su banco y paga en su villa firmando su pedido o acercando el teléfono. Sin capturar clave ni tarjeta en nuestra web.</p>
+  <div class="pay-card rise d3">
+    <div class="brandline">TROBBU WALLET<small>Banco asociado a TROBBU · Elías</small></div>
+    <div class="dots">•••• ••••</div>
+    <p>Tarjeta del socio en Google Pay / Apple Pay · venta a TROBBU, propina al equipo.</p>
+  </div>
+  <div class="grid3">
+    <div class="card glass rise d2"><div class="num">01 · PERFIL</div><h3>Perfil &gt; Wallet</h3><p>Elige Google Pay o Apple Pay desde su perfil.</p></div>
+    <div class="card glass rise d3"><div class="num">02 · BANCO</div><h3>Verifica con su banco</h3><p>La tarjeta se agrega y se verifica dentro de Google Pay o Apple Pay.</p></div>
+    <div class="card glass rise d4"><div class="num">03 · PAGAR</div><h3>Firma o acerca</h3><p>Paga en la villa con firma táctil o acercando su teléfono.</p></div>
+  </div>
+  <p class="note rise d4">Decisión para Elías: qué banco asociado y procesador de pagos operará los cobros TROBBU. Con esa cuenta se activan Google Pay y Apple Pay como comercio.</p>
 </section>
 
 <section class="slide">
@@ -229,7 +249,7 @@ th{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--mute
   <h2 class="rise d1">Lo que necesitamos<br><em>para arrancar.</em></h2>
   <div class="grid2">
     <div class="card glass rise d2"><div class="num">INFORMACIÓN Y ACCESOS</div><h3>Para el diagnóstico</h3><p>Comunidades y villas de la primera fase, catálogo y precios, operación actual de consumos y propinas, dispositivos ya instalados, proveedores y responsables por hotel.</p></div>
-    <div class="card glass rise d3"><div class="num">CINCO DECISIONES</div><h3>Que definimos juntos</h3><p>1) Cuántas villas en la primera fase. 2) Cómo funcionará la wallet. 3) Voz, teléfono o ambos. 4) Dispositivos nuevos o aprovechar los existentes. 5) Cómo se presenta la marca tecnológica al socio.</p></div>
+    <div class="card glass rise d3"><div class="num">CINCO DECISIONES</div><h3>Que definimos juntos</h3><p>1) Cuántas villas en la primera fase. 2) Qué banco asociado y procesador operará Google Pay y Apple Pay. 3) Voz, teléfono o ambos. 4) Dispositivos nuevos o aprovechar los existentes. 5) Cómo se presenta la marca tecnológica al socio.</p></div>
   </div>
 </section>
 
@@ -238,10 +258,10 @@ th{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--mute
   <h2 class="rise d1">El valor no es automatizar.<br><em>Es conocer a cada socio.</em></h2>
   <p class="lead rise d2">Conocer a cada socio, controlar cada consumo y anticipar cada estancia. Siguientes pasos: definir el saludo de bienvenida, las métricas clave y los flujos de pedidos y pagos — y probarlo en vivo.</p>
   <div class="cta rise d3">
-    <a class="btn btn-gold" href="https://esteban1092.github.io/demo-trobbu-aura-premium/" target="_blank" rel="noopener">Abrir demo TROBBU</a>
+    <a class="btn btn-gold" href="https://esteban1092.github.io/demo-trobbu-aura-premium/" target="_blank" rel="noopener">Abrir TROBBU</a>
     <a class="btn btn-ghost" href="https://esteban1092.github.io/demo-trobbu-aura-premium/#estadisticas" target="_blank" rel="noopener">Ver estadísticas</a>
   </div>
-  <p class="note rise d4">Precios e ingresos marcados como ejemplo en el demo; sin promesa de rendimiento. Condiciones de fracción según contrato TROBBU.</p>
+  <p class="note rise d4">Precios e ingresos marcados como ejemplo; sin promesa de rendimiento. Condiciones de fracción según contrato TROBBU.</p>
 </section>
 </main>
 
